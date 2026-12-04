@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="tab-layout">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#0b0e18" />
+  <meta name="description" content="CS2 职业选手纯开包收集网页游戏 — 100% 真实选手、四阶全息金标突破、独立磨损编号" />
+  <title>CS2 PRO ARCHIVE · 电竞选手开包图鉴</title>
+  <link rel="stylesheet" href="./src/styles/main.css" />
+</head>
+<body data-screen="home">
+  <div class="dim" id="dim" aria-hidden="true"></div>
+  <div class="ur-rays" id="rays" aria-hidden="true"><i></i></div>
+  <div class="beat-pulse" id="beat" aria-hidden="true"></div>
+  <button type="button" class="trophy-banner" id="trophyBanner" hidden></button>
+  <div class="level-splash" id="levelSplash" aria-hidden="true"></div>
+  <div class="level-dialog" id="levelDialog" role="dialog" aria-modal="true" aria-label="升级" hidden>
+    <div class="lu-panel" id="levelDialogBody"></div>
+  </div>
+
+  <div class="frame" id="frame">
+    <header class="topbar">
+      <div class="brand-pill">
+        <span class="brand-dot"></span>
+        <span>CS2 PRO ARCHIVE</span>
+      </div>
+      <div class="top-stats">
+        <button type="button" class="scrap-pill" id="scrapButton" title="贴纸残片（用于市场兑换与定向签约）">
+          <span class="scrap-gem">◆</span>
+          <b id="scrapCount">0</b>
+          <small>残片</small>
+        </button>
+        <button type="button" class="icon-button" id="soundButton" aria-label="切换音效" title="切换音效"></button>
+      </div>
+    </header>
+
+    <main id="mainViewport">
+      <!-- 主页：3D 铝箔卡包撕膜 -->
+      <section id="homeView" aria-labelledby="gameTitle">
+        <div class="intro">
+          <h1 id="gameTitle"><span class="number">CS2</span>传奇开包</h1>
+          <p class="tagline" id="gameTagline">撕开铝箔胶囊 · 集齐 1.6 至 CS2 历代职业大神</p>
+        </div>
+
+        <div class="level-row" id="levelRow">
+          <b class="level-num" id="levelNum">1 级</b>
+          <button type="button" class="level-info" id="levelInfo" aria-label="查看掉率说明" title="查看当前卡包掉率">i</button>
+          <div class="level-bar" id="levelBar" aria-hidden="true"></div>
+          <button type="button" class="level-chest" id="levelChest" aria-label="升级补给箱" title="点击开启升级补给箱">
+            <svg viewBox="0 0 32 30" aria-hidden="true">
+              <defs>
+                <linearGradient id="chE" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#283558"/><stop offset=".6" stop-color="#182038"/><stop offset="1" stop-color="#0e1324"/></linearGradient>
+                <linearGradient id="chL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#455d94"/><stop offset=".6" stop-color="#283862"/><stop offset="1" stop-color="#1b2644"/></linearGradient>
+                <linearGradient id="chG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".3" stop-color="#f5be41"/><stop offset=".65" stop-color="#b57618"/><stop offset="1" stop-color="#ffd875"/></linearGradient>
+                <radialGradient id="chH" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffcf58" stop-opacity=".9"/><stop offset="1" stop-color="#ffcf58" stop-opacity="0"/></radialGradient>
+              </defs>
+              <ellipse class="ch-halo" cx="16" cy="16" rx="16" ry="14" fill="url(#chH)"/>
+              <path d="M3.5 15h25v8.9a2.6 2.6 0 0 1-2.6 2.6H6.1a2.6 2.6 0 0 1-2.6-2.6z" fill="url(#chE)" stroke="url(#chG)" stroke-width=".9"/>
+              <path d="M8.6 15v11.5M23.4 15v11.5" stroke="url(#chG)" stroke-width="1.5"/>
+              <g class="ch-lid">
+                <path d="M3.5 15v-3.1C3.5 8.6 8.5 6.5 16 6.5s12.5 2.1 12.5 5.4V15z" fill="url(#chL)" stroke="url(#chG)" stroke-width=".9"/>
+                <path d="M8.6 7.8V15M23.4 7.8V15" stroke="url(#chG)" stroke-width="1.5"/>
+                <path d="M3.2 15h25.6" stroke="url(#chG)" stroke-width="1.7" stroke-linecap="round"/>
+              </g>
+              <circle cx="16" cy="16.4" r="3.4" fill="url(#chG)"/>
+              <path d="M16 14l1.8 2.4-1.8 2.6-1.8-2.6z" fill="#ff3b5c"/>
+            </svg>
+            <i class="chest-badge" id="chestBadge" hidden>0</i>
+          </button>
+        </div>
+
+        <div class="stage" id="stage">
+          <canvas id="ribbons" aria-hidden="true"></canvas>
+          <div class="halo" aria-hidden="true"></div>
+          <b class="pile-count" id="pileCount">×0</b>
+          <div class="pack-shadow"></div>
+          <div class="pack-wrap" id="packWrap">
+            <canvas id="pack3d" aria-hidden="true"></canvas>
+            <button type="button" class="pouch" id="pouch" aria-label="点击开包，或向右拖动撕开铝箔封口">
+              <span class="mouth" aria-hidden="true"></span>
+              <i class="hint" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <p class="pack-caption" id="currentPackCaption">CS2 标准选手包 · 向右划开封口</p>
+        <button type="button" class="base-batch" id="baseBatchButton" hidden>标准包极速连抽</button>
+
+        <div class="tray-wrap" id="trayWrap">
+          <div class="tray-shell">
+            <div class="tray" id="tray" role="list" aria-label="我的胶囊库存"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 开包揭晓与选手详情 -->
+      <section class="result" id="resultView" hidden aria-label="选手卡牌详情">
+        <div class="result-bar">
+          <button type="button" class="back" id="resultBack">
+            <span data-icon="back"></span>
+            <span id="resultBackLabel">返回</span>
+          </button>
+          <span class="result-progress" id="resultProgress" hidden></span>
+          <button type="button" class="icon-button favorite" id="favoriteButton" aria-label="星标收藏" aria-pressed="false"></button>
+        </div>
+
+        <div class="pull-outcome" id="pullOutcomeBanner" hidden></div>
+
+        <div class="card-stage" id="cardStage">
+          <div class="pool" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="aura" aria-hidden="true"></div>
+          <div class="card-stack" id="cardStack" aria-hidden="true"></div>
+          <article class="card" id="personCard"></article>
+        </div>
+
+        <div class="cta-row" id="ctaRow">
+          <button type="button" class="share-button" id="shareButton" title="生成分享海报与卡码">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="3.5" width="11" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 7.5v11a2 2 0 0 0 2 2h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span>分享卡码</span>
+          </button>
+          <button type="button" class="primary" id="againButton">
+            <span class="lead" data-icon="star"></span>
+            <span id="againLabel">下一包</span>
+            <span class="again-dots" id="againDots" aria-hidden="true"></span>
+            <span class="arrow" data-icon="arrow"></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 市场与残片签约中心 -->
+      <section class="market" id="marketView" hidden aria-labelledby="marketTitle">
+        <h2 id="marketTitle">补给市场</h2>
+        <div class="market-free" id="marketFree"></div>
+        <div id="baseOffer"></div>
+
+        <div class="market-bar">
+          <span class="section-sub">免费轮换胶囊货架</span>
+          <p class="market-timer" id="marketTimer"></p>
+        </div>
+        <div class="market-grid" id="marketGrid"></div>
+
+        <div class="scrap-shop-section">
+          <div class="market-bar">
+            <span class="section-sub">◆ 贴纸残片定向兑换</span>
+            <span class="scrap-balance-inline">持有 <b id="marketScrapNum">0</b> 残片</span>
+          </div>
+          <div class="scrap-pack-grid" id="scrapPackGrid"></div>
+
+          <div class="market-bar" style="margin-top:16px">
+            <span class="section-sub">★ 本期焦点选手直签 / 升星</span>
+            <span class="market-timer">随货架每 15 分钟轮换</span>
+          </div>
+          <div class="direct-sign-list" id="directSignList"></div>
+        </div>
+      </section>
+
+      <!-- 奖杯成就 -->
+      <section class="market trophy" id="trophyView" hidden aria-labelledby="trophyTitle">
+        <h2 id="trophyTitle">荣耀奖杯 <span class="trophy-count" id="trophyCount"></span></h2>
+        <div class="trophy-list" id="trophyList"></div>
+      </section>
+
+      <!-- 选手图鉴 -->
+      <section class="binder" id="binderView" hidden aria-labelledby="binderTitle">
+        <div class="binder-head-row">
+          <h2 id="binderTitle">选手图鉴</h2>
+          <span class="binder-rate-pill" id="binderRatePill">0%</span>
+        </div>
+        <p id="binderCount"></p>
+        <div class="binder-controls">
+          <div class="binder-tabs">
+            <button type="button" id="allTab" aria-pressed="true">全部</button>
+            <button type="button" id="favoritesTab" aria-pressed="false">首发收藏</button>
+          </div>
+          <div class="binder-sort">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h9M2 12h6"/></svg>
+            <select id="binderSort" aria-label="图鉴排序">
+              <option value="0">最新解锁</option>
+              <option value="1">综合战力从高到低</option>
+              <option value="2">Rating 2.1 从高到低</option>
+              <option value="3">贴纸星级从高到低</option>
+              <option value="4">极品低磨损优先</option>
+              <option value="5">枪法 AIM 从高到低</option>
+            </select>
+            <svg class="binder-sort-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg>
+          </div>
+        </div>
+        <div class="tier-filter" id="tierFilter"></div>
+        <div id="binderList" class="binder-list"></div>
+        <nav class="pager" id="binderPager" hidden aria-label="图鉴翻页"></nav>
+      </section>
+    </main>
+
+    <!-- 底部持久导航栏 -->
+    <footer id="sharedDock" class="shared-dock">
+      <nav class="home-entries" aria-label="主导航">
+        <button type="button" class="entry selected" id="homeButton" aria-current="page">
+          <span class="entry-icon" data-entry="home"></span><span>开包</span>
+        </button>
+        <button type="button" class="entry" id="binderButton">
+          <span class="entry-icon" data-entry="binder"></span><span>图鉴</span>
+        </button>
+        <button type="button" class="entry" id="trophyButton">
+          <span class="entry-icon" data-entry="trophy"></span><span>奖杯</span>
+        </button>
+        <button type="button" class="entry" id="marketButton">
+          <span class="entry-icon" data-entry="market"></span><span>市场</span>
+        </button>
+      </nav>
+      <div class="home-foot">
+        <div class="foot-left">
+          <button type="button" class="lang-button" id="settingsButton" aria-label="存档与说明">
+            <span>⚙️ 存档/规则</span>
+          </button>
+        </div>
+        <p class="counter" id="homeCount"></p>
+        <div class="foot-right">
+          <button type="button" class="lang-button gift-button" id="giftButton" aria-label="兑换分享卡码">
+            <span class="gift-color-icon" data-entry="gift"></span>
+            <span>领卡码</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="flash" id="flash" aria-hidden="true"></div>
+  <div class="ur-splash" id="urSplash" aria-hidden="true"><i></i><u></u><b>UR</b></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <dialog id="dialog" aria-labelledby="dialogTitle">
+    <div class="dialog-head">
+      <h2 id="dialogTitle" tabindex="-1"></h2>
+      <button type="button" class="dialog-close" id="dialogCloseBtn" aria-label="关闭">✕</button>
+    </div>
+    <div class="dialog-body" id="dialogBody"></div>
+  </dialog>
+
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>
