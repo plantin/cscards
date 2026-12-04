@@ -1,5 +1,7 @@
 # CS2 PRO ARCHIVE · 电竞选手开包图鉴
 
+👉 **在线即玩（GitHub Pages）**：https://plantin.github.io/cscards/
+
 纯前端、零外部依赖的 **CS2 真实职业选手纯开包收集网页游戏**，配备丝滑 WebGL 3D 铝箔卡包横向撕膜、动态像素微缩赛场（Dust2 / Mirage / Inferno / Nuke / 青训基地 / Major 主舞台）以及贴纸四阶工艺升星系统。
 
 ## 核心特性
